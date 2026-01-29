@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/admin.css">
+  <script src="/js/admin.js" defer></script>
+</head>
+<body>
+
+
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="#" class="tab-link active" data-target="users-page">Users</a>
+    <a href="#" class="tab-link" data-target="tasks-page">Tasks</a>
+    <a href="#" class="tab-link" data-target="settings-page">Settings</a>
+    <a href="#" class="tab-link logout" data-target="logout-page">Logout</a>
+  </div>
+
+
+  <div class="main">
+
+
+    <% if (locals.message) { %>
+      <p id="message"><%= message %></p>
+    <% } %>
+    
+    <% if (locals.users) { %>
+      <div id="users-page" class="page active">
+      <h1>Users</h1>
+      <br>
+        <div id="users-skeleton">
+          <table>
+            <% for (let i = 0; i < 6; i++) { %>
+              <tr>
+                <% for (let j = 0; j < 7; j++) { %>
+                  <td>
+                    <div class="skeleton" style="height:14px; margin:10px 0;"></div>
+                  </td>
+                <% } %>
+              </tr>
+            <% } %>
+          </table>
+        </div>
+<div id="users-content" class="hidden">
+      <table>
+        <tr>
+          <th>No</th>
+          <th>User</th>
+          <th>Email</th>
+          <th>Password</th>
+          <th>Role</th>
+          <th>Joined</th>
+          <th>Actions</th>
+        </tr>
+        <% if (locals.extractUsers) { %>
+          <% extractUsers.forEach((u) => { %>
+             <tr class="row">
+              <td class="number"><%= skip +=1 %></td>
+              <td class="name"><%= u.name %></td>
+              <td class="email"><%= u.email %></td>
+              <td class="password"><%= u.password %></td>
+              <td><%= u.role %></td>
+              <td><%= u.loginHistory[0] || "No Joining" %></td>
+              <td class="btn-div">
+                <button  class="edit-btn btn" type="button"  value="<%= u.id %>">Edit</button>
+                <button class="delete-btn btn" onclick="return confirm('Are you sure?')" value="<%= u.id %>">Delete</button>
+              </td>
+            </tr>
+          <% }) %>
+        <% }  else { %>
+            <% users.forEach((u, i ) => { %>
+        <% if (i < 15) { %>
+         <tr class="row">
+          <td class="number"><%= i + 1 %></td>
+          <td class="name"><%= u.name %></td>
+          <td class="email"><%= u.email %></td>
+          <td class="password"><%= u.password %></td>
+          <td><%= u.role %></td>
+          <td><%= u.loginHistory[0] || "No Joining" %></td>
+          <td class="btn-div">
+            <button  class="edit-btn btn" type="button"  value="<%= u.id %>">Edit</button>
+            <button class="delete-btn btn" onclick="return confirm('Are you sure?')" value="<%= u.id %>">Delete</button>
+          </td>
+        </tr>
+        <% } %>
+      <% }) %>
+        <% } %>
+      </table>
+      </div>
+      <% } %>
+    </div>
+
+    <!-- TASKS PAGE -->
+     <% if (locals.userTasks) { %>
+      <div id="tasks-page" class="page">
+        <h1>All Tasks</h1>
+        <br>
+        <div class="task-filter">
+          
+          <!-- Filter Buttons -->
+          <input type="radio" name="status" id="all" checked="true">
+          <label for="all">All</label>
+          
+          <input type="radio" name="status" id="pending">
+        <label for="pending">Pending</label>
+        
+        <input type="radio" name="status" id="inprogress">
+        <label for="inprogress">In Progress</label>
+        
+        <input type="radio" name="status" id="completed">
+        <label for="completed">Completed</label>
+        
+      </div>
+      
+      <div id="tasks-skeleton">
+        <table>
+          <% for (let i = 0; i < 6; i++) { %>
+            <tr>
+              <% for (let j = 0; j < 7; j++) { %>
+                <td>
+                  <div class="skeleton" style="height:14px; margin:10px 0;"></div>
+                </td>
+              <% } %>
+            </tr>
+          <% } %>
+        </table>
+      </div>
+      <form action="">
+        <br>
+      <div id="tasks-content" class="hidden">
+        <table>
+          <tr>
+            <th>Task</th>
+            <th>User</th>
+            <th>Status</th>
+            <th>Created</th>
+          </tr>
+
+          <% if (locals.filteredTasks) { %>
+            <% filteredTasks.forEach(t => { %>
+            <tr>
+              <td><%= t.title %></td>
+              <td><%= t.user %></td>
+              <td><%= t.status %></td>
+              <td><%= t.createdAt %></td>
+            </tr>
+          <% }) %>
+          <% }  else { %>
+              <% userTasks.forEach(t => { %>
+            <tr>
+              <td><%= t.title %></td>
+              <td><%= t.user %></td>
+              <td><%= t.status %></td>
+              <td><%= t.createdAt %></td>
+            </tr>
+          <% }) %>
+          <% } %>              
+        </table>
+        </div>
+      </form>
+    </div>
+  <% } %>
+    <!-- SETTINGS PAGE -->
+    <div id="settings-page" class="page">
+      <h1>Settings</h1>
+      <br>
+      <div class="card">
+        <h3>Admin Settings</h3>
+        <p>Here you can adjust admin configurations.</p>
+        <br>
+        <p><a href="/admin/setting/password" style="text-decoration: none; color: black;">• Change password</a></p>
+        <p><a href="/admin/setting/username" style="text-decoration: none; color: black;">• Change username</a></p>
+        <!-- <p>• Manage security options</p> -->
+      </div>
+    </div>
+
+    <!-- LOGOUT PAGE -->
+    <div id="logout-page" class="page">
+      <div class="logout-box">
+        You have been logged out successfully.
+      </div>
+    </div>
+
+    <% if (locals.users?.length > 15) { %>
+    <div class="pagination-div">
+      <nav class="admin-pagination">
+        <% if (locals.totalPages) { %>
+          <% if (locals.totalPages < 10) { %>
+            <% if (locals.prev) { %>
+              <a href="http://localhost:5001/admin?page=<%= prev %>" class="page-btn prev">Prev</a>
+            <% } %>
+            <% for( let start = 1; start <= totalPages; start++ ) { %>
+              <% if (locals.page == start) { %>
+                <a href="http://localhost:5001/admin?page=<%= start %>"  class="page-btn active"><%= start %></a>
+              <% } else { %>
+                <a href="http://localhost:5001/admin?page=<%= start %>"  class="page-btn"><%= start %></a>
+              <% } %>
+              <% } %>
+              <% if (locals.next) { %>
+                <a href="http://localhost:5001/admin?page=<%= next %>" class="page-btn next">Next</a>
+              <% } else { %>
+                <a href="http://localhost:5001/admin?page=<%= 2 %>"  class="page-btn">Next</a>
+              <% } %>
+              <% } else { %>
+          <% if (locals.prev) { %>
+              <a href="http://localhost:5001/admin?page=<%= prev %>" class="page-btn prev">Prev</a>
+            <% } %>
+              <a href="http://localhost:5001/admin?page=1" class="page-btn">1</a>
+              <a href="#" class="page-btn before-eclipse">...</a>
+            <% for( let start = 2; start < totalPages; start++ ) { %>
+              <% if (locals.page == start) { %>
+                <a href="http://localhost:5001/admin?page=<%= start %>"  class="page-btn active filter-page"><%= start %></a>
+              <% } else { %>
+                <a href="http://localhost:5001/admin?page=<%= start %>"  class="page-btn filter-page"><%= start %></a>
+              <% } %>
+              <% } %> 
+              <a href="#" class="page-btn after-eclipse">...</a>
+              <a href="http://localhost:5001/admin?page=<%= totalPages %>" class="page-btn"><%= totalPages %></a>
+              <% if (locals.next) { %>
+                <a href="http://localhost:5001/admin?page=<%= next %>" class="page-btn next">Next</a>
+              <% } else { %>
+                <a href="http://localhost:5001/admin?page=<%= 2 %>"  class="page-btn">Next</a>
+              <% } %>
+          <% } %>
+        <% } %>
+          </nav>
+        </div>
+        <% } %>
+      </div>
+  <script>
+    
+  </script>
+</body>
+</html>

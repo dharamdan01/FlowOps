@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Settings</title>
+  <link rel="stylesheet" href="/css/admin-setting.css">
+  <script src="/js/admin-setting.js" defer></script>
+</head>
+<body>
+
+  <div class="settings-container">
+    <h2>Admin Account Settings</h2>
+
+    <!-- Change Username -->
+    <% if (locals.username) { %>
+     <span style="display: none;" id="locals-username"><%= username %></span>
+    <form action="/admin/change-username" method="POST" class="settings-form">
+      <h3>Change Username</h3>
+
+      <div class="input-group">
+        <label>Current Username</label>
+        <input type="text" name="currentUsername" required maxlength="10">
+      </div>
+
+      <div class="input-group">
+        <label>New Username</label>
+        <input type="text" name="newUsername" required maxlength="10">
+      </div>
+
+      <button type="submit">Update Username</button>
+    </form>
+    <% } %>
+
+    <!-- Change Password -->
+    <% if (locals.password) { %>
+     <span style="display: none;" id="locals-password"><%= password %></span>
+     <form action="/admin/change-password" method="POST" class="settings-form">
+      <h3>Change Password</h3>
+
+      <div class="input-group">
+        <label>Current Password</label>
+        <input type="password" name="currentPassword" required id="current-password" maxlength="10">
+      </div>
+
+      <div class="input-group">
+        <label>New Password</label>
+        <input type="password" name="newPassword" required id="new-password" maxlength="10">
+      </div>
+
+      <div class="input-group">
+        <label>Confirm New Password</label>
+        <input type="password" name="confirmPassword" required id="confirm-password" maxlength="10">
+      </div>
+
+      <button type="submit" id="update-password">Update Password</button>
+    </form>
+    <% } %>
+
+    <% if (locals.message) { %>
+      <p class="alert"><%= message %></p>
+    <% } %>
+
+  </div>
+</body>
+</html>

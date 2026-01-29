@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager Dashboard</title>
+  <link rel="stylesheet" href="/css/home.css">
+  <script src="/js/home.js" defer></script>
+</head>
+<body>
+  <div class="container">
+    <h1>Welcome, <%= user.name %></h1>
+    
+    <h2>Your Tasks</h2>
+    
+    <!-- Skeleton Loader for Tasks -->
+    <div class="skeleton-tasks-wrapper">
+      <div class="skeleton-task">
+        <div class="skeleton skeleton-task-title"></div>
+        <div class="skeleton-task-actions">
+          <div class="skeleton skeleton-btn"></div>
+          <div class="skeleton skeleton-btn"></div>
+          <div class="skeleton skeleton-dropdown"></div>
+        </div>
+      </div>
+      <div class="skeleton-task">
+        <div class="skeleton skeleton-task-title"></div>
+        <div class="skeleton-task-actions">
+          <div class="skeleton skeleton-btn"></div>
+          <div class="skeleton skeleton-btn"></div>
+          <div class="skeleton skeleton-dropdown"></div>
+        </div>
+      </div>
+      <div class="skeleton-task">
+        <div class="skeleton skeleton-task-title"></div>
+        <div class="skeleton-task-actions">
+          <div class="skeleton skeleton-btn"></div>
+          <div class="skeleton skeleton-btn"></div>
+          <div class="skeleton skeleton-dropdown"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actual Task List -->
+    <ul class="task-list" style="display: none;">
+      <% if (locals.user.usertasks && locals.user.usertasks.length > 0) { %>
+        <% user.usertasks.forEach(task => { %>
+          <li class="task-item">
+            <%= task.title %>
+            <span>
+              <button class="edit-btn" value="<%= task._id %>">Edit</button>
+              <button class="delete-btn" value="<%= task._id %>">Delete</button>
+              <!-- ✅ Task Status Dropdown -->
+              <select name="status" id="status" class="status-dropdown" disabled required>
+                <option value="Select Status" id="task-status"><%= task.status %></option>
+              </select>
+            </span>
+          </li>
+        <% }) %>
+      <% } %>
+    </ul>
+    
+    <button class="more-tasks-btn">View More</button>
+    
+    <h2>Add Task</h2>
+    <% if (locals.message) { %>
+      <div class="message">
+        <p><%= message %></p>
+      </div>
+    <% } %>
+    
+    <!-- Skeleton Loader for Form -->
+    <div class="skeleton-form">
+      <div class="skeleton skeleton-input"></div>
+      <div class="skeleton skeleton-textarea"></div>
+      <div class="skeleton skeleton-select"></div>
+      <div class="skeleton skeleton-submit"></div>
+    </div>
+
+    <!-- Actual Form -->
+    <form action="/user/add-task" method="post" class="add-task-form" style="display: none;">
+      <input 
+        id="title" 
+        type="text" 
+        name="title" 
+        placeholder="Task Title" 
+        required 
+        value="<% if (locals.currentTask) { %><%= currentTask.title %><% } %>" 
+        maxlength="25"
+      />
+      <textarea 
+        name="description" 
+        rows="3" 
+        placeholder="Task Description" 
+        id="description" 
+        required 
+        maxlength="200"
+      ><% if (locals.currentTask) { %><%= currentTask.description %><% } %></textarea>
+
+      <% if (locals.currentTask?.status) { %>
+        <select name="status" id="status" class="status-dropdown status" required>
+          <option value="" selected disabled>select status</option>
+          <option value="pending">pending</option>
+          <option value="inprogress">in progress</option>
+          <option value="completed">completed</option>
+        </select>
+      <% } else { %>
+        <select name="status" id="status" required class="status-dropdown status"> 
+          <option value="" disabled selected>select status</option>
+          <option value="pending">pending</option>
+          <option value="inprogress">inprogress</option>
+          <option value="completed">completed</option>
+        </select>
+      <% } %>
+
+      <% if (locals.taskAction) { %>
+        <button 
+          type="submit" 
+          class="task-button"  
+          value="<% if (locals.currentTask) { %><%= currentTask._id %><% } %>"
+        ><%= taskAction %></button>
+      <% } %>
+      
+      <button type="button" class="cancel-task" style="display: none;">Cancel</button>
+    </form>
+
+    <a href="/logout" class="logout-btn">Logout</a>
+    <br>
+
+    <% if (locals.user.loginHistory.length > 0) { %>
+        <h3>Login Time: <%= user.loginHistory[user.loginHistory.length - 1] %></h3>
+        <% if (locals.user.loginHistory.length > 1 ) { %>
+          <h3>Last Login: <%= user.loginHistory[user.loginHistory.length - 2] %></h3>
+        <% } %>
+    <% } %>
+  </div>
+
+</body>
+</html>
